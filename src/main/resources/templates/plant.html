@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+</head>
+<body>
+
+<nav>
+    <a th:href="@{/}">Home</a>
+    <a th:href="@{/plant}">Plant</a>
+    <a th:href="@{/plants}">All Plants</a>
+</nav>
+
+<form th:action="@{/plant}" method="get">
+    <label>Select a plant:</label>
+    <select name="plantName">
+        <option th:each="plants : ${plants}"
+                th:value="${plants.commonName}"
+                th:text="${plants.commonName}">
+        </option>
+    </select>
+    <button type="submit">Get Info</button>
+</form>
+
+<!-- Show selected plant info -->
+<div th:if="${plant != null}">
+    <h2 th:text="${plant.commonName}"></h2>
+    <p><strong>Scientific Name:</strong> <span th:text="${plant.scientificName}"></span></p>
+    <p><strong>Helps:</strong> <span th:text="${plant.helps}"></span></p>
+    <p><strong>Helped By:</strong> <span th:text="${plant.helpedBy}"></span></p>
+    <p><strong>Attracts:</strong> <span th:text="${plant.attracts}"></span></p>
+    <p><strong>Repels Or Disrupts:</strong> <span th:text="${plant.repelsOrDisrupts}"></span></p>
+    <p><strong>Avoid:</strong> <span th:text="${plant.avoid}"></span></p>
+    <p><strong>Comments:</strong> <span th:text="${plant.comments}"></span></p>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+</head>
+<body>
+
+<nav>
+    <a th:href="@{/}">Home</a>
+    <a th:href="@{/plant}">Plant</a>
+    <a th:href="@{/plants}">All Plants</a>
+</nav>
+
+<table border="1">
+    <thead>
+    <tr>
+        <th>Name</th>
+        <th>Scientific Name</th>
+        <th>Helps</th>
+        <th>Helped By</th>
+        <th>Attracts</th>
+        <th>Repels Or Disrupts</th>
+        <th>avoid</th>
+        <th>comments</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="plant : ${plants}">
+        <td th:text="${plant.commonName}"></td>
+        <td th:text="${plant.scientificName}"></td>
+        <td th:text="${plant.helps}"></td>
+        <td th:text="${plant.helpedBy}"></td>
+        <td th:text="${plant.attracts}"></td>
+        <td th:text="${plant.repelsOrDisrupts}"></td>
+        <td th:text="${plant.avoid}"></td>
+        <td th:text="${plant.comments}"></td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
