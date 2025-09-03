@@ -8,6 +8,7 @@
     <title>Document</title>
 </head>
 <body>
+<h1 th:text="'Companion plants'"></h1>
 
 <nav>
     <a th:href="@{/}">Home</a>
@@ -25,6 +26,7 @@
     </select>
     <button type="submit">Get Info</button>
 </form>
+
 
 <!-- Show selected plant info -->
 <div th:if="${plant != null}">

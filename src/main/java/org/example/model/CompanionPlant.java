@@ -1,11 +1,13 @@
 package org.example.model;
 
+import java.util.Arrays;
+import java.util.List;
 import java.util.Objects;
 
 public class CompanionPlant {
     private String commonName;
     private String scientificName;
-    private String helps;
+    private List<String> helps;
     private String helpedBy;
     private String attracts;
     private String repelsOrDisrupts;
@@ -15,7 +17,7 @@ public class CompanionPlant {
     public CompanionPlant() {
     }
 
-    public CompanionPlant(String commonName, String scientificName, String helps, String helpedBy, String attracts, String repelsOrDisrupts, String avoid, String comments) {
+    public CompanionPlant(String commonName, String scientificName, List<String> helps, String helpedBy, String attracts, String repelsOrDisrupts, String avoid, String comments) {
         this.commonName = commonName;
         this.scientificName = scientificName;
         this.helps = helps;
@@ -42,12 +44,19 @@ public class CompanionPlant {
         this.scientificName = scientificName;
     }
 
-    public String getHelps() {
+    public List<String> getHelps() {
         return helps;
     }
 
-    public void setHelps(String helps) {
+    public void setHelps(List<String> helps) {
         this.helps = helps;
+    }
+
+    public void setHelps(String helpsString) {
+        this.helps = Arrays.stream(helpsString.split(","))
+                .map(String::trim)
+                .filter(s -> !s.isEmpty())
+                .toList();
     }
 
     public String getHelpedBy() {
@@ -134,6 +143,16 @@ public class CompanionPlant {
                 ", avoid='" + avoid + '\'' +
                 ", comments='" + comments + '\'' +
                 '}';
+    }
+
+    public static List<String> plantsToList(String plants) {
+        return Arrays.stream(plants.split(","))
+                .map(String::trim)
+                .filter(s -> !s.isEmpty())
+                .toList();
+    }
+    public static String plantsToString(List<String> plants){
+        return String.join(", ", plants);
     }
 }
 
