@@ -7,6 +7,8 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
+import static org.example.model.CompanionPlant.plantsToList;
+
 @Service
 public class CompanionPlantService {
     private static final String DB_URL = "jdbc:sqlite:plants.db";
@@ -54,7 +56,7 @@ public class CompanionPlantService {
                 return new CompanionPlant(
                         rs.getString("common_name"),
                         rs.getString("scientific_name"),
-                        rs.getString("helps"),
+                        plantsToList(rs.getString("helps")),
                         rs.getString("helped_by"),
                         rs.getString("attracts"),
                         rs.getString("repels_distracts"),
@@ -78,7 +80,7 @@ public class CompanionPlantService {
                 result.add(new CompanionPlant(
                         rs.getString("common_name"),
                         rs.getString("scientific_name"),
-                        rs.getString("helps"),
+                        plantsToList(rs.getString("helps")),
                         rs.getString("helped_by"),
                         rs.getString("attracts"),
                         rs.getString("repels_distracts"),

@@ -5,6 +5,8 @@ import org.example.model.CompanionPlant;
 import java.sql.*;
 import java.util.List;
 
+import static org.example.model.CompanionPlant.plantsToString;
+
 public class PlantDatabase {
 
     private static final String DB_URL = "jdbc:sqlite:plants.db";
@@ -42,7 +44,7 @@ public class PlantDatabase {
             for (CompanionPlant plant : plants) {
                 pstmt.setString(1, plant.getCommonName());
                 pstmt.setString(2, plant.getScientificName());
-                pstmt.setString(3, plant.getHelps());
+                pstmt.setString(3, plantsToString(plant.getHelps()));
                 pstmt.setString(4, plant.getHelpedBy());
                 pstmt.setString(5, plant.getAttracts());
                 pstmt.setString(6, plant.getRepelsOrDisrupts());

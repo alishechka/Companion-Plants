@@ -8,6 +8,7 @@
     <title>Document</title>
 </head>
 <body>
+<h1 th:text="'Companion plants'"></h1>
 
 <nav>
     <a th:href="@{/}">Home</a>
@@ -15,27 +16,32 @@
     <a th:href="@{/plants}">All Plants</a>
 </nav>
 
+
 <form th:action="@{/plant}" method="get">
     <label>Select a plant:</label>
-    <select name="plantName">
-        <option th:each="plants : ${plants}"
-                th:value="${plants.commonName}"
-                th:text="${plants.commonName}">
+    <select name="plantName2">
+        <option value="" disabled
+                th:selected="${plant2 == null}">-- Select a plant --
+        </option>
+        <option th:each="p : ${plants2}"
+                th:value="${p.commonName}"
+                th:text="${p.commonName}"
+                th:selected="${plant2 != null and plant2.commonName == p.commonName}">
         </option>
     </select>
     <button type="submit">Get Info</button>
 </form>
 
 <!-- Show selected plant info -->
-<div th:if="${plant != null}">
-    <h2 th:text="${plant.commonName}"></h2>
-    <p><strong>Scientific Name:</strong> <span th:text="${plant.scientificName}"></span></p>
-    <p><strong>Helps:</strong> <span th:text="${plant.helps}"></span></p>
-    <p><strong>Helped By:</strong> <span th:text="${plant.helpedBy}"></span></p>
-    <p><strong>Attracts:</strong> <span th:text="${plant.attracts}"></span></p>
-    <p><strong>Repels Or Disrupts:</strong> <span th:text="${plant.repelsOrDisrupts}"></span></p>
-    <p><strong>Avoid:</strong> <span th:text="${plant.avoid}"></span></p>
-    <p><strong>Comments:</strong> <span th:text="${plant.comments}"></span></p>
+<div th:if="${plant2 != null}">
+    <h2 th:text="${plant2.commonName}"></h2>
+    <p><strong>Scientific Name:</strong> <span th:text="${plant2.scientificName}"></span></p>
+    <p><strong>Helps:</strong> <span th:text="${plant2.helps}"></span></p>
+    <p><strong>Helped By:</strong> <span th:text="${plant2.helpedBy}"></span></p>
+    <p><strong>Attracts:</strong> <span th:text="${plant2.attracts}"></span></p>
+    <p><strong>Repels Or Disrupts:</strong> <span th:text="${plant2.repelsOrDisrupts}"></span></p>
+    <p><strong>Avoid:</strong> <span th:text="${plant2.avoid}"></span></p>
+    <p><strong>Comments:</strong> <span th:text="${plant2.comments}"></span></p>
 </div>
 
 </body>
